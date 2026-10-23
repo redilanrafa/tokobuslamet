@@ -1,0 +1,36 @@
+Toko Bu Slamet - Instalasi XAMPP
+================================
+
+1. Ekstrak folder toko-bu-slamet ke:
+   C:\xampp\htdocs\toko-bu-slamet
+
+2. Buka XAMPP dan jalankan Apache serta MySQL.
+
+3. Buka phpMyAdmin:
+   http://localhost/phpmyadmin
+
+4. Klik Import, pilih database.sql, lalu klik Go.
+
+5. Periksa config.php. Konfigurasi default XAMPP:
+   host     = 127.0.0.1
+   port     = 3306
+   database = toko_bu_slamet
+   username = root
+   password = kosong
+
+6. Buka aplikasi:
+   http://localhost/toko-bu-slamet/
+
+7. Tes API:
+   http://localhost/toko-bu-slamet/api.php?resource=current-user
+   http://localhost/toko-bu-slamet/api.php?resource=products
+   http://localhost/toko-bu-slamet/api.php?resource=dashboard
+
+Jika muncul "could not find driver", buka C:\xampp\php\php.ini,
+aktifkan extension=pdo_mysql, simpan, lalu restart Apache.
+
+Catatan:
+- index.php tidak menyimpan data barang/transaksi.
+- Data web dibaca dan ditulis melalui api.php ke MySQL.
+- database.sql berisi seed awal dan menggunakan DROP TABLE saat import ulang.
+- Backup database sebelum import ulang pada instalasi yang sudah berisi data penting.
