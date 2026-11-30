@@ -6,7 +6,7 @@ Web fresh untuk kasir, penjualan, dan stok gudang. Frontend terhubung ke API PHP
 
 - `index.php` — halaman aplikasi.
 - `api.php` — endpoint dashboard, produk, penjualan, dan barang masuk.
-- `config.php` — koneksi MySQL default XAMPP.
+- `config.example.php` — contoh konfigurasi koneksi MySQL (salin menjadi `config.php`).
 - `database.sql` — database dan tabel relasional untuk phpMyAdmin.
 - `assets/app.js` — logika frontend dan fetch API.
 - `assets/style.css` — tampilan biru-putih responsive.
@@ -15,11 +15,11 @@ Web fresh untuk kasir, penjualan, dan stok gudang. Frontend terhubung ke API PHP
 
 ## Instalasi XAMPP
 
-1. Salin folder `toko-bu-slamet` ke `C:/xampp/htdocs/`.
+1. Salin seluruh isi repositori ini ke folder `htdocs` XAMPP dengan nama folder `toko-bu-slamet` (biasanya `C:/xampp/htdocs/toko-bu-slamet/`).
 2. Buka XAMPP, jalankan **Apache** dan **MySQL**.
 3. Buka `http://localhost/phpmyadmin`.
 4. Pilih menu **Import**, pilih `database.sql`, lalu jalankan import.
-5. Pastikan `config.php` berisi kredensial MySQL yang benar:
+5. Salin `config.example.php` menjadi `config.php`, lalu sesuaikan kredensial MySQL:
 
 ```php
 return [
@@ -28,6 +28,7 @@ return [
     'database' => 'toko_bu_slamet',
     'username' => 'root',
     'password' => '',
+    'charset' => 'utf8mb4',
 ];
 ```
 
