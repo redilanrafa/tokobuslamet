@@ -1,25 +1,54 @@
 # Toko Bu Slamet — PHP + MySQL + PWA
 
-Web fresh untuk kasir, penjualan, dan stok gudang. Frontend terhubung ke API PHP (`api.php`) dan database MySQL melalui PDO. `index.php` hanya berisi shell/layout; data produk, kategori, supplier, user, transaksi, dan stok dibaca dari database.
+Aplikasi web untuk kasir, penjualan, dan stok gudang. Frontend terhubung ke API PHP (`api.php`) dan database MySQL melalui PDO. `index.php` hanya berisi shell/layout; data produk, kategori, supplier, user, transaksi, dan stok dibaca dari database.
+
+## Fitur Utama
+
+- **Login & autentikasi** berbasis sesi PHP; password disimpan dalam bentuk hash.
+- **Hak akses per peran** — menu dan endpoint API dibatasi sesuai peran user.
+- **Proteksi CSRF** pada setiap permintaan yang mengubah data.
+- **Kasir & penjualan** dengan database transaction agar stok tidak minus.
+- **Manajemen produk, kategori, supplier, dan barang masuk** (stok gudang).
+- **Dashboard** ringkasan penjualan dan stok.
+- **PWA** — bisa dipasang di HP dan punya halaman offline (`offline.html`).
+- **Responsif** — tampilan biru-putih yang nyaman di desktop dan HP.
+
+## Peran dan Hak Akses
+
+
+
+| Fitur | Admin | Kasir | Petugas Gudang |
+|---|---|---|---|
+| Dashboard | ✅ | ✅ | ✅ |
+| Transaksi penjualan | ✅ | ✅ | ❌ |
+| Kelola produk, kategori, supplier | ✅ | ❌ | ✅ |
+| Barang masuk / stok gudang | ✅ | ❌ | ✅ |
+| Kelola user | ✅ | ❌ | ❌ |
 
 ## Struktur
 
 - `index.php` — halaman aplikasi.
+- `login.php` — halaman login.
 - `api.php` — endpoint dashboard, produk, penjualan, dan barang masuk.
+- `src/bootstrap.php` — sesi, autentikasi, pengecekan peran, dan CSRF.
 - `config.example.php` — contoh konfigurasi koneksi MySQL (salin menjadi `config.php`).
 - `database.sql` — database dan tabel relasional untuk phpMyAdmin.
+- `update_users.sql` — pembaruan tabel user untuk autentikasi dan peran.
 - `assets/app.js` — logika frontend dan fetch API.
-- `assets/style.css` — tampilan biru-putih responsive.
+- `assets/login.js` — logika halaman login.
+- `assets/style.css` dan `assets/extra.css` — tampilan biru-putih responsive.
 - `assets/products/*.svg` — gambar produk lokal berbasis SVG.
-- `manifest.webmanifest` dan `sw.js` — dukungan PWA.
+- `manifest.webmanifest`, `sw.js`, dan `offline.html` — dukungan PWA.
+- `TESTING.md` — skenario dan hasil pengujian.
 
 ## Instalasi XAMPP
 
 1. Salin seluruh isi repositori ini ke folder `htdocs` XAMPP dengan nama folder `toko-bu-slamet` (biasanya `C:/xampp/htdocs/toko-bu-slamet/`).
-2. Buka XAMPP, jalankan **Apache** dan **MySQL**.
+2. Buka XAMPP, jalankan Apache dan MySQL.
 3. Buka `http://localhost/phpmyadmin`.
-4. Pilih menu **Import**, pilih `database.sql`, lalu jalankan import.
-5. Salin `config.example.php` menjadi `config.php`, lalu sesuaikan kredensial MySQL:
+4. Pilih menu Import, pilih `database.sql`, lalu jalankan import.
+5. Import juga `update_users.sql` agar tabel user mendukung login dan peran.
+6. Salin `config.example.php` menjadi `config.php`, lalu sesuaikan kredensial MySQL:
 
 ```php
 return [
@@ -32,13 +61,27 @@ return [
 ];
 ```
 
-6. Buka:
+> `config.php` tidak diupload ke GitHub (ada di `.gitignore`).
 
-```text
-http://localhost/toko-bu-slamet/
+7. Buka:
+
+```
+http://localhost/toko-bu-slamet/login.php
 ```
 
-## Relasi database
+## Akun Demo
+
+> Akun ini hanya untuk uji coba di komputer lokal.
+
+| Peran | Username | Password |
+|---|---|---|
+| Admin | `admin` | `admin123` |
+| Kasir | `kasir` | `kasir123` |
+| Petugas Gudang | `gudang` | `gudang123` |
+
+Ganti password demo jika aplikasi dipakai di luar komputer lokal.
+
+## Relasi Database
 
 - `categories` 1 ke banyak `products`
 - `users` 1 ke banyak `sales`
@@ -52,8 +95,29 @@ http://localhost/toko-bu-slamet/
 
 Saat transaksi kasir disimpan, API memakai database transaction dan `SELECT ... FOR UPDATE` agar stok tidak minus ketika dipakai bersamaan.
 
-## Akun demo
+## Keamanan
 
-Username: `admin`
+- Login memakai sesi PHP; password diverifikasi dari hash.
+- Token CSRF pada setiap aksi yang mengubah data.
+- Pembatasan peran dicek di sisi server, bukan hanya di tampilan.
+- Query memakai prepared statement (PDO).
+- `config.php` tidak disimpan di repositori.
 
-Password demo belum digunakan pada halaman ini karena autentikasi adalah tahap berikutnya. Untuk produksi, tambahkan login PHP session, password verification, CSRF protection, dan pembatasan role.
+## Pengujian
+
+Skenario dan hasil pengujian ada di [`TESTING.md`](TESTING.md).
+
+## Screenshot
+
+> Simpan gambar di folder `docs/`, lalu hapus tanda komentar di bawah.
+
+<!--
+![Login](docs/login.png)
+![Kasir](docs/kasir.png)
+![Stok gudang](docs/stok.png)
+![Tampilan HP](docs/mobile.png)
+-->
+
+## Lisensi
+
+MIT License — lihat [`LICENSE`](LICENSE).
