@@ -1,0 +1,25 @@
+# Konfigurasi lokal & kredensial
+config.php
+.env
+.env.*
+!.env.example
+
+# Log dan berkas sementara
+*.log
+*.tmp
+*.bak
+*.sql.gz
+*.zip
+/backups/
+/tmp/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependency (jika nanti memakai tooling)
+/vendor/
+/node_modules/
