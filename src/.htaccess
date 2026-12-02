@@ -1,0 +1,7 @@
+# Folder ini hanya untuk kode internal PHP, tidak boleh dibuka lewat browser.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>

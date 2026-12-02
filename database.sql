@@ -1,6 +1,11 @@
-CREATE TABLE products-- Import file ini melalui phpMyAdmin.
+-- Import file ini melalui phpMyAdmin.
+-- Peringatan: file ini menghapus dan membuat ulang tabel. Backup data lama
+-- terlebih dahulu jika database sudah berisi transaksi penting.
 CREATE DATABASE IF NOT EXISTS toko_bu_slamet CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE toko_bu_slamet;
+
+SET NAMES utf8mb4;
+SET time_zone = '+07:00';
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS stock_movements;
@@ -121,8 +126,12 @@ CREATE TABLE stock_movements (
   INDEX idx_movements_product_date (product_id, created_at)
 ) ENGINE=InnoDB;
 
-INSERT INTO users (id, name, username, password_hash, role) VALUES
-(1, 'Admin', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llCz2Y4P7B5O7s4k3ue', 'admin');
+-- Akun demo. GANTI PASSWORD INI sebelum dipakai di lingkungan produksi.
+-- admin / admin123, kasir / kasir123, gudang / gudang123
+INSERT INTO users (id, name, username, password_hash, role, is_active) VALUES
+(1, 'Admin', 'admin', '$2y$10$.Krk4dV3JFmKZIdfn58Laud23vZoIcq15QuHBE5APIShtW7416SKq', 'admin', 1),
+(2, 'Kasir Toko', 'kasir', '$2y$10$Yuzkl.P.3B12dftpXhAWDulgnFyvMeYJwC9dOBlBeYEYBbpdU1KR2', 'cashier', 1),
+(3, 'Petugas Gudang', 'gudang', '$2y$10$4kd4RoCzw3Xb6km1Mo3BOuGD565L7UO6.AzmGtkg6zp9ucwXDB4R2', 'warehouse', 1);
 
 INSERT INTO categories (id, name) VALUES
 (1, 'Sembako'), (2, 'Makanan'), (3, 'Minuman'), (4, 'Segar'), (5, 'Rumah Tangga');

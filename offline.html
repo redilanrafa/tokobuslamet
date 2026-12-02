@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#246bdb">
+  <title>Offline — Toko Bu Slamet</title>
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #eef5ff 0%, #ffffff 60%, #f4f8ff 100%);
+      color: #14213d;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: min(420px, 100%);
+      background: #fff;
+      border: 1px solid #dbe6fb;
+      border-radius: 18px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(22, 61, 120, .14);
+    }
+    .mark {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, #2f7bec, #1b55ad);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: .5px;
+      box-shadow: 0 10px 24px rgba(36, 107, 219, .28);
+    }
+    h1 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.4px; }
+    p { margin: 0 0 10px; color: #5b6b8c; font-size: 13.5px; line-height: 1.6; }
+    .note {
+      margin: 16px 0 20px;
+      padding: 11px 13px;
+      border: 1px solid #f4cd7a;
+      border-radius: 10px;
+      background: #fff7e6;
+      color: #925a06;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .retry {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: #246bdb;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .retry:hover { background: #1557b8; }
+    small { display: block; margin-top: 14px; color: #8493a8; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">TB</div>
+    <h1>Anda sedang offline</h1>
+    <p>Aplikasi Toko Bu Slamet memerlukan koneksi ke server untuk menampilkan dan menyimpan data terbaru.</p>
+    <div class="note">
+      Transaksi, stok, dan laporan tidak dapat disimpan saat offline. Sambungkan kembali perangkat ke internet atau
+      jaringan toko, lalu coba lagi.
+    </div>
+    <a class="retry" href="./index.php">Coba lagi</a>
+    <small>Toko Bu Slamet — Kasir &amp; Gudang</small>
+  </main>
+</body>
+</html>

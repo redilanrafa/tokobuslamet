@@ -1,5 +1,20 @@
+# Toko Bu Slamet - konfigurasi Apache
 Options -Indexes
 DirectoryIndex index.php
-<FilesMatch "^(config\.php|database\.sql)$">
-  Require all denied
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Jangan izinkan akses langsung ke berkas konfigurasi, SQL, dan source internal.
+<FilesMatch "^(config\.php|config\.example\.php|database\.sql|update_users\.sql|.*\.sql)$">
+    Require all denied
 </FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(src|\.git)(/|$) - [F,L]
+</IfModule>

@@ -1,36 +1,102 @@
 Toko Bu Slamet - Instalasi XAMPP
 ================================
 
-1. Ekstrak folder toko-bu-slamet ke:
+Panduan singkat menjalankan aplikasi di Windows dengan XAMPP.
+Panduan lengkap ada di README.md; panduan pengujian ada di TESTING.md.
+
+PERSIAPAN
+---------
+- XAMPP dengan PHP 8.1+ dan MySQL/MariaDB.
+- Ekstensi PHP: pdo_mysql (aktif secara default di XAMPP).
+- Browser modern (Chrome/Edge/Firefox).
+
+LANGKAH INSTALASI
+-----------------
+1. Salin folder proyek ke:
    C:\xampp\htdocs\toko-bu-slamet
 
-2. Buka XAMPP dan jalankan Apache serta MySQL.
+2. Buka XAMPP Control Panel, klik Start pada:
+   - Apache
+   - MySQL
 
 3. Buka phpMyAdmin:
    http://localhost/phpmyadmin
 
-4. Klik Import, pilih database.sql, lalu klik Go.
+4. Import database:
+   - Klik tab "Import".
+   - Pilih file: database.sql
+   - Klik "Go".
+   File ini membuat database "toko_bu_slamet" beserta tabel dan data demo.
+   PERINGATAN: file ini menjalankan DROP TABLE. Backup dulu jika database
+   sudah berisi data penting.
 
-5. Periksa config.php. Konfigurasi default XAMPP:
-   host     = 127.0.0.1
-   port     = 3306
-   database = toko_bu_slamet
-   username = root
-   password = kosong
+5. Siapkan konfigurasi:
+   - Salin config.example.php menjadi config.php.
+   - Sesuaikan bila perlu. Default XAMPP:
+       host     = 127.0.0.1
+       port     = 3306
+       database = toko_bu_slamet
+       username = root
+       password = (kosong)
+   - Jangan commit config.php ke Git/GitHub.
 
 6. Buka aplikasi:
    http://localhost/toko-bu-slamet/
 
-7. Tes API:
-   http://localhost/toko-bu-slamet/api.php?resource=current-user
-   http://localhost/toko-bu-slamet/api.php?resource=products
-   http://localhost/toko-bu-slamet/api.php?resource=dashboard
+7. Login dengan akun demo:
+   admin  / admin123   (Administrator)
+   kasir  / kasir123   (Kasir)
+   gudang / gudang123  (Petugas Gudang)
+   Segera ganti password melalui menu "Akun & Password".
 
-Jika muncul "could not find driver", buka C:\xampp\php\php.ini,
-aktifkan extension=pdo_mysql, simpan, lalu restart Apache.
+DATABASE YANG SUDAH BERISI DATA
+-------------------------------
+Jangan import database.sql (akan membuat ulang tabel).
+Cukup jalankan update_users.sql melalui phpMyAdmin untuk memperbarui akun demo.
+File itu tidak menghapus transaksi.
 
-Catatan:
-- index.php tidak menyimpan data barang/transaksi.
-- Data web dibaca dan ditulis melalui api.php ke MySQL.
-- database.sql berisi seed awal dan menggunakan DROP TABLE saat import ulang.
-- Backup database sebelum import ulang pada instalasi yang sudah berisi data penting.
+PENGUJIAN CEPAT
+---------------
+- API tanpa login harus ditolak:
+  http://localhost/toko-bu-slamet/api.php?resource=products
+  (harus mengembalikan 401)
+
+- Setelah login, cek:
+  http://localhost/toko-bu-slamet/api.php?resource=dashboard
+  http://localhost/toko-bu-slamet/api.php?resource=products
+
+- Pemeriksaan sintaks PHP:
+  D:\xampp\php\php.exe -l api.php
+  D:\xampp\php\php.exe -l index.php
+  D:\xampp\php\php.exe -l login.php
+  D:\xampp\php\php.exe -l src\bootstrap.php
+
+- Pemeriksaan sintaks JavaScript:
+  node --check assets\app.js
+  node --check assets\login.js
+
+MASALAH UMUM
+------------
+- "could not find driver"
+  Buka C:\xampp\php\php.ini, aktifkan extension=pdo_mysql,
+  simpan, lalu restart Apache.
+
+- "Database belum dapat dihubungi"
+  Pastikan MySQL aktif, database sudah di-import, dan config.php benar.
+  Jika MySQL memakai port lain, ubah 'port' pada config.php.
+
+- Login gagal terus
+  Pastikan akun demo sudah di-import dan kolom is_active = 1.
+  Gunakan update_users.sql bila database sudah ada.
+
+- "Token keamanan tidak valid"
+  Halaman sudah lama terbuka. Muat ulang halaman lalu coba lagi.
+
+- PWA tidak bisa dipasang
+  Akses melalui http://localhost atau HTTPS, bukan file://.
+
+CATATAN
+-------
+- index.php hanya shell tampilan; data dibaca/ditulis melalui api.php.
+- Service worker tidak menyimpan data transaksi (api.php) di cache.
+- Backup database secara berkala sebelum perubahan besar.
