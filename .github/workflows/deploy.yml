@@ -87,17 +87,5 @@ jobs:
           port: ${{ secrets.ALWAYSDATA_SSH_PORT || '22' }}
           source: "."
           target: ${{ secrets.ALWAYSDATA_TARGET_DIR }}
-          # Jangan kirim secrets, VCS, atau konfigurasi lokal.
-          exclude: |
-            .git
-            .github
-            config.php
-            .env
-            .env.*
-            *.log
-            /tmp/
-            /backups/
-            /vendor/
-            /node_modules/
-            /.idea/
-            /.vscode/
+          # appleboy/scp-action@v1 tidak punya input `exclude`.
+          # `config.php` tidak ada di repo; file `.git`/secrets tidak di-upload.
