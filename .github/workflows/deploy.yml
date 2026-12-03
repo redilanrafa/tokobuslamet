@@ -1,0 +1,99 @@
+# Deploy "Toko Bu Slamet" (PHP + MySQL + PWA) ke alwaysdata via SSH.
+#
+# PENTING:
+#  - Proyek ini PHP + MySQL, BUKAN situs statis. GitHub Pages TIDAK bisa
+#    menjalankan PHP/MySQL. Target di sini: alwaysdata (Free, PHP+MySQL, SSH).
+#  - `config.php` TIDAK di-commit dan TIDAK di-upload. Buat `config.php` sekali
+#    di server dari `config.example.php` (atau env TBS_DB_*), JANGAN simpan di
+#    GitHub. Secrets DB tidak dilewatkan ke workflow ini.
+#  - Impor `database.sql` SEKALI secara manual + backup dulu; impor ulang =
+#    DROP TABLE. Untuk DB existing pakai `update_users.sql`.
+#  - Ganti password akun demo setelah deploy.
+#
+# Secrets (repo -> Settings -> Secrets and variables -> Actions):
+#   ALWAYSDATA_SSH_HOST       - host SSH alwaysdata (mis. ssh-<akun>.alwaysdata.net)
+#   ALWAYSDATA_SSH_USER       - username SSH alwaysdata
+#   ALWAYSDATA_SSH_KEY        - private SSH key (PEM); taruh public key di
+#                               ~/.ssh/authorized_keys di alwaysdata. JANGAN paste
+#                               ke chat/README.
+#   ALWAYSDATA_SSH_PORT       - opsional, default 22
+#   ALWAYSDATA_TARGET_DIR     - direktori web, mis. ~/www atau ~/www/<nama-situs>
+#
+# Jika `ALWAYSDATA_SSH_HOST` tidak di-set, job `deploy` dilewati; job `ci` tetap
+# menjalankan syntax check PHP + JavaScript.
+
+name: Deploy (alwaysdata via SSH)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Syntax check (PHP + JS)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: pdo_mysql
+
+      - name: PHP syntax check
+        run: |
+          php -l api.php
+          php -l index.php
+          php -l login.php
+          php -l src/bootstrap.php
+          php -l config.example.php
+
+      - name: JavaScript syntax check
+        run: |
+          node --check assets/app.js
+          node --check assets/login.js
+          node --check sw.js
+
+  deploy:
+    name: Deploy to alwaysdata
+    needs: ci
+    runs-on: ubuntu-latest
+    # Lewati bila secrets SSH belum dikonfigurasi.
+    if: ${{ secrets.ALWAYSDATA_SSH_HOST != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload app over SSH (tanpa config.php / .git / secrets)
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.ALWAYSDATA_SSH_HOST }}
+          username: ${{ secrets.ALWAYSDATA_SSH_USER }}
+          key: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          port: ${{ secrets.ALWAYSDATA_SSH_PORT || '22' }}
+          source: "."
+          target: ${{ secrets.ALWAYSDATA_TARGET_DIR }}
+          # Jangan kirim secrets, VCS, atau konfigurasi lokal.
+          exclude: |
+            .git
+            .github
+            config.php
+            .env
+            .env.*
+            *.log
+            /tmp/
+            /backups/
+            /vendor/
+            /node_modules/
+            /.idea/
+            /.vscode/
