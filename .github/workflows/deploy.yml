@@ -19,8 +19,8 @@
 #   ALWAYSDATA_SSH_PORT       - opsional, default 22
 #   ALWAYSDATA_TARGET_DIR     - direktori web, mis. ~/www atau ~/www/<nama-situs>
 #
-# Jika `ALWAYSDATA_SSH_HOST` tidak di-set, job `deploy` dilewati; job `ci` tetap
-# menjalankan syntax check PHP + JavaScript.
+# Jika `ALWAYSDATA_SSH_HOST` tidak di-set, langkah upload SSH dilewati; job
+# `ci` tetap menjalankan syntax check PHP + JavaScript.
 
 name: Deploy (alwaysdata via SSH)
 
@@ -68,14 +68,15 @@ jobs:
     name: Deploy to alwaysdata
     needs: ci
     runs-on: ubuntu-latest
-    # Lewati bila secrets SSH belum dikonfigurasi.
-    if: ${{ secrets.ALWAYSDATA_SSH_HOST != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Upload app over SSH (tanpa config.php / .git / secrets)
         uses: appleboy/scp-action@v1
+        # `secrets` tidak boleh di `jobs.<job_id>.if`; pakai `if` di level step.
+        # Lewati upload bila secrets SSH belum dikonfigurasi.
+        if: ${{ secrets.ALWAYSDATA_SSH_HOST != '' }}
         with:
           host: ${{ secrets.ALWAYSDATA_SSH_HOST }}
           username: ${{ secrets.ALWAYSDATA_SSH_USER }}
