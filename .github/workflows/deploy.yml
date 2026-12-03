@@ -68,15 +68,18 @@ jobs:
     name: Deploy to alwaysdata
     needs: ci
     runs-on: ubuntu-latest
+    # `secrets` tidak boleh di `if`. Jembatani ke `env` do job, lalu `if` step
+    # membaca `env`. `secrets` tetap hanya untuk `env`/`with`.
+    env:
+      SSH_HOST_CONFIGURED: ${{ secrets.ALWAYSDATA_SSH_HOST }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Upload app over SSH (tanpa config.php / .git / secrets)
         uses: appleboy/scp-action@v1
-        # `secrets` tidak boleh di `jobs.<job_id>.if`; pakai `if` di level step.
         # Lewati upload bila secrets SSH belum dikonfigurasi.
-        if: ${{ secrets.ALWAYSDATA_SSH_HOST != '' }}
+        if: ${{ env.SSH_HOST_CONFIGURED != '' }}
         with:
           host: ${{ secrets.ALWAYSDATA_SSH_HOST }}
           username: ${{ secrets.ALWAYSDATA_SSH_USER }}
