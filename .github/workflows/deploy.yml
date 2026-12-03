@@ -31,6 +31,7 @@ on:
 
 permissions:
   contents: read
+  deployments: write
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -68,6 +69,10 @@ jobs:
     name: Deploy to alwaysdata
     needs: ci
     runs-on: ubuntu-latest
+    # GitHub Deployments: `environment` membuat entri di tab Deployments.
+    environment:
+      name: production
+      url: https://rafaredilan.alwaysdata.net
     # `secrets` tidak boleh di `if`. Jembatani ke `env` do job, lalu `if` step
     # membaca `env`. `secrets` tetap hanya untuk `env`/`with`.
     env:
