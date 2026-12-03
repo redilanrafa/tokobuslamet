@@ -59,8 +59,7 @@ const state = {
   stockInFilter: { q: '' },
   paid: '',
   discount: '',
-  currentPageError: null,
-  lastSale: null
+  currentPageError: null
 };
 
 const app = document.getElementById('app');
@@ -70,7 +69,8 @@ let searchTimer = null;
 /* ------------------------------- Helper UI ------------------------------- */
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
-const money = value => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(value || 0)).replace('Rp', 'Rp ');
+// Pastikan satu spasi setelah "Rp" (ICU berbeda-beda memakai spasi biasa/NBSP).
+const money = value => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(value || 0)).replace(/Rp\s*/, 'Rp ');
 const number = value => new Intl.NumberFormat('id-ID').format(Number(value || 0));
 const dateText = value => {
   if (!value) return '-';
@@ -125,7 +125,7 @@ const icon = name => ({
 }[name] || '');
 
 function metricCard(label, value, iconName, foot = '', className = '') {
-  return `<div class="card metric ${className}"><div class="metric-top"><span>${esc(label)}</span><span class="metric-icon">${icon(iconName)}</span></div><div class="metric-value">${value}</div><div class="metric-foot">${foot}</div></div>`;
+  return `<div class="card metric ${esc(className)}"><div class="metric-top"><span>${esc(label)}</span><span class="metric-icon">${icon(iconName)}</span></div><div class="metric-value">${esc(value)}</div><div class="metric-foot">${foot}</div></div>`;
 }
 
 function emptyState(iconName, title, description, action = '') {
@@ -218,10 +218,12 @@ function confirmAction({ title, message, confirmLabel = 'Hapus', danger = true, 
     clearModalError();
     setButtonBusy(button, true, 'Memproses...');
     try {
-      await onConfirm();
+      // Tutup konfirmasi lebih dulu agar callback bisa membuka modal baru
+      // (mis. Kelola Kategori/Supplier, Pesanan Ditahan) tanpa tertutup.
       closeModal();
+      await onConfirm();
     } catch (error) {
-      setButtonBusy(button, false);
+      // modalError beralih ke toast bila modal konfirmasi sudah tertutup.
       modalError(error.message || 'Gagal memproses permintaan.');
     }
   });
@@ -289,10 +291,14 @@ async function loadBase() {
   await Promise.all([loadCategoriesAndSuppliers(), loadDashboard()]);
   updateUserUi();
   updateNotify();
-  const dbText = document.getElementById('dbStatusText');
-  const dbDot = document.getElementById('dbStatusDot');
-  if (dbText) dbText.textContent = 'MySQL terhubung';
-  if (dbDot) dbDot.classList.add('is-online');
+  setDbStatus(true);
+}
+
+function setDbStatus(online) {
+  const text = document.getElementById('dbStatusText');
+  const dot = document.getElementById('dbStatusDot');
+  if (text) text.textContent = online ? 'MySQL terhubung' : 'MySQL terputus';
+  if (dot) dot.classList.toggle('is-online', online);
 }
 
 async function loadProducts() {
@@ -843,7 +849,7 @@ function inventoryPage() {
   const totalUnits = state.products.reduce((sum, p) => sum + Number(p.stock), 0);
   const lowCount = state.products.filter(p => Number(p.stock) <= Number(p.minimum_stock)).length;
   const inventoryValue = state.products.reduce((sum, p) => sum + Number(p.stock) * Number(p.buy_price), 0);
-  const actions = canManage ? '<button type="button" class="btn btn-primary" data-open-stock>${icon("plus")} Catat Barang Masuk</button>'.replace('${icon("plus")}', icon('plus')) : '';
+  const actions = canManage ? `<button type="button" class="btn btn-primary" data-open-stock>${icon('plus')} Catat Barang Masuk</button>` : '';
   const columns = canManage ? 7 : 6;
 
   return `${commonHead('Gudang', 'Stok Gudang', 'Pantau stok, nilai persediaan, dan riwayat pergerakan barang.', actions)}
@@ -1970,6 +1976,7 @@ async function boot() {
     const initial = allowed(hashPage) ? hashPage : firstAllowedPage();
     await setPage(initial, { push: false });
   } catch (error) {
+    setDbStatus(false);
     if (app) {
       app.innerHTML = `<div class="card pad error-state"><div class="error-icon">${icon('alert')}</div><h2>Aplikasi belum dapat dimuat</h2><p>${esc(error.message || 'Terjadi kesalahan.')}</p><p class="muted">Pastikan Apache dan MySQL aktif, database sudah di-import, dan <code>config.php</code> benar. Jika sesi berakhir, muat ulang lalu masuk kembali.</p><button type="button" class="btn btn-primary" data-reload>Muat ulang</button></div>`;
     }

@@ -514,9 +514,10 @@ function handleSaleCreate(array $input, array $user): never
         if (!is_array($item)) {
             throw new ApiException('Detail barang tidak valid.', 422);
         }
-        $productId = (int)($item['product_id'] ?? 0);
-        $quantity = (int)($item['quantity'] ?? 0);
-        if ($productId < 1 || $quantity < 1 || $quantity > 10000) {
+        // Validasi ketat: produk & jumlah wajib bilangan bulat, bukan sekadar (int) truncation.
+        $productId = intField($item, 'product_id', 'Produk');
+        $quantity = intField($item, 'quantity', 'Jumlah', 10000);
+        if ($productId < 1 || $quantity < 1) {
             throw new ApiException('Detail barang tidak valid.', 422);
         }
         $wanted[$productId] = ($wanted[$productId] ?? 0) + $quantity;
@@ -672,10 +673,11 @@ function handleStockInCreate(array $input, array $user): never
         if (!is_array($item)) {
             throw new ApiException('Detail stok masuk tidak valid.', 422);
         }
-        $productId = (int)($item['product_id'] ?? 0);
-        $quantity = (int)($item['quantity'] ?? 0);
+        // Validasi ketat: produk & jumlah wajib bilangan bulat, bukan sekadar (int) truncation.
+        $productId = intField($item, 'product_id', 'Produk');
+        $quantity = intField($item, 'quantity', 'Jumlah', 100000);
         $buyPrice = numberField($item, 'buy_price', 'Harga beli');
-        if ($productId < 1 || $quantity < 1 || $quantity > 100000) {
+        if ($productId < 1 || $quantity < 1) {
             throw new ApiException('Detail stok masuk tidak valid.', 422);
         }
         if (!isset($merged[$productId])) {
@@ -685,6 +687,9 @@ function handleStockInCreate(array $input, array $user): never
         $merged[$productId]['cost'] += round($quantity * $buyPrice, 2);
     }
     ksort($merged);
+
+    // Validasi catatan sebelum membuka transaksi agar tidak menahan lock tanpa perlu.
+    $notes = textField($input, 'notes', 'Catatan', 0, 255, false);
 
     $pdo->beginTransaction();
     $totalCost = 0.0;
@@ -703,7 +708,6 @@ function handleStockInCreate(array $input, array $user): never
         $rows[] = [$productId, $quantity, $buyPrice, $line];
     }
 
-    $notes = textField($input, 'notes', 'Catatan', 0, 255, false);
     $receipt = $pdo->prepare('INSERT INTO stock_receipts (receipt_no, supplier_id, user_id, total_cost, notes) VALUES (?, ?, ?, ?, ?)');
     $receipt->execute([transactionNo('IN-'), $supplierId, $user['id'], $totalCost, $notes ?: null]);
     $receiptId = (int)$pdo->lastInsertId();

@@ -28,7 +28,8 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
   <link rel="icon" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <title>Masuk — Toko Bu Slamet</title>
-  <link rel="stylesheet" href="assets/extra.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/extra.css?v=5">
 </head>
 <body class="login-body">
   <main class="login-shell">
@@ -86,6 +87,6 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
     <div class="noscript-warning">JavaScript diperlukan untuk menggunakan aplikasi ini. Aktifkan JavaScript di browser Anda.</div>
   </noscript>
 
-  <script src="assets/login.js?v=4" defer></script>
+  <script src="assets/login.js?v=5" defer></script>
 </body>
 </html>

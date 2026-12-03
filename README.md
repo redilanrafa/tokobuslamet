@@ -21,9 +21,15 @@ Aplikasi web untuk kasir, penjualan, dan stok gudang. Frontend terhubung ke API 
 |---|---|---|---|
 | Dashboard | ✅ | ✅ | ✅ |
 | Transaksi penjualan | ✅ | ✅ | ❌ |
-| Kelola produk, kategori, supplier | ✅ | ❌ | ✅ |
+| Riwayat penjualan (Kasir hanya milik sendiri) | ✅ | ✅ | ❌ |
+| Kelola barang | ✅ | ❌ | ✅ |
+| Kelola kategori | ✅ | ❌ | ❌ |
+| Kelola supplier | ✅ | ❌ | ❌ |
 | Barang masuk / stok gudang | ✅ | ❌ | ✅ |
-| Kelola user | ✅ | ❌ | ❌ |
+| Riwayat pergerakan stok | ✅ | ❌ | ✅ |
+| Laporan penjualan | ✅ | ❌ | ❌ |
+| Ganti password sendiri | ✅ | ✅ | ✅ |
+| Kelola user lain | ✅ via `update_users.sql`/database, bukan dari UI aplikasi | ❌ | ❌ |
 
 ## Struktur
 

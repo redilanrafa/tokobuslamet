@@ -31,8 +31,8 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Toko Bu Slamet">
   <title>Toko Bu Slamet — Kasir</title>
-  <link rel="stylesheet" href="assets/style.css?v=4">
-  <link rel="stylesheet" href="assets/extra.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/extra.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#app">Lewati ke konten utama</a>
@@ -54,7 +54,7 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
       <div class="drawer-footer">
         <div class="drawer-status">
           <span class="status-dot" id="dbStatusDot"></span>
-          <span id="dbStatusText">MySQL terhubung</span>
+          <span id="dbStatusText">Memeriksa koneksi...</span>
         </div>
         <button class="drawer-action" id="accountButton" type="button">
           <span class="drawer-action-icon" aria-hidden="true">&#128100;</span>
@@ -68,7 +68,7 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
       </div>
     </aside>
 
-    <main class="main-shell" id="mainContent">
+    <div class="main-shell" id="mainContent">
       <header class="topbar">
         <div class="topbar-left">
           <button class="menu-button" id="menuButton" aria-label="Buka menu" aria-controls="drawer" aria-expanded="false">
@@ -108,7 +108,7 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
           <div><strong>Memuat aplikasi...</strong><p>Menyiapkan data toko dari database.</p></div>
         </div>
       </div>
-    </main>
+    </div>
   </div>
 
   <div id="modalRoot"></div>
@@ -118,6 +118,6 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
     <div class="noscript-warning">JavaScript diperlukan untuk menggunakan aplikasi ini. Aktifkan JavaScript di browser Anda.</div>
   </noscript>
 
-  <script src="assets/app.js?v=5" defer></script>
+  <script src="assets/app.js?v=6" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-Import file ini melalui phpMyAdmin.
-PERINGATAN: file ini menghapus tabel lama lalu membuatnya ulang (semua data direset).
+-- Import file ini melalui phpMyAdmin atau `mysql -u root < database.sql`.
+-- PERINGATAN: file ini menghapus tabel lama lalu membuatnya ulang (semua data direset).
 CREATE DATABASE IF NOT EXISTS toko_bu_slamet CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE toko_bu_slamet;
 

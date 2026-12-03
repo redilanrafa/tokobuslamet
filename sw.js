@@ -9,15 +9,15 @@
  *    cepat dan tampilan offline sederhana.
  */
 
-const CACHE_NAME = 'tbs-static-v6';
+const CACHE_NAME = 'tbs-static-v7';
 const OFFLINE_URL = 'offline.html';
 const PRECACHE = [
   OFFLINE_URL,
   'manifest.webmanifest',
-  'assets/style.css?v=4',
-  'assets/extra.css?v=4',
-  'assets/app.js?v=5',
-  'assets/login.js?v=4',
+  'assets/style.css?v=5',
+  'assets/extra.css?v=5',
+  'assets/app.js?v=6',
+  'assets/login.js?v=5',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
   'assets/products/box.svg'
