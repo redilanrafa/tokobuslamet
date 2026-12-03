@@ -2,6 +2,12 @@
 
 Aplikasi web untuk kasir, penjualan, dan stok gudang. Frontend terhubung ke API PHP (`api.php`) dan database MySQL melalui PDO. `index.php` hanya berisi shell/layout; data produk, kategori, supplier, user, transaksi, dan stok dibaca dari database.
 
+## About
+
+**Live deployment (alwaysdata):** [https://rafaredilan.alwaysdata.net](https://rafaredilan.alwaysdata.net)
+
+GitHub Deployments `production` menunjuk ke `https://rafaredilan.alwaysdata.net`.
+
 ## Fitur Utama
 
 - **Login & autentikasi** berbasis sesi PHP; password disimpan dalam bentuk hash.
